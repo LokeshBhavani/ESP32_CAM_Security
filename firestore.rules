@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Employee database - Cloud Functions can read/write
+    match /employees/{employeeId} {
+      allow read: if true;  // Cloud Functions need to read
+      allow write: if true; // Adding employees via Cloud Function
+    }
+    
+    // Access logs - Cloud Functions write, anyone can read
+    match /access_logs/{logId} {
+      allow read: if true;  // For web dashboard
+      allow write: if true; // Cloud Functions log entries
+    }
+    
+    // Unknown faces - Cloud Functions write, anyone can read
+    match /unknown_faces/{faceId} {
+      allow read: if true;  // For review
+      allow write: if true; // Cloud Functions save unknown faces
+    }
+    
+    // Block everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

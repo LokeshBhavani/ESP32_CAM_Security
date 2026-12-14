@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Allow ESP32-CAM to upload captures
+    match /captures/{imageId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Allow employee photos
+    match /employees/{employeeId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Block everything else
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
