@@ -4,14 +4,14 @@
 #include "addons/TokenHelper.h"
 #include "addons/RTDBHelper.h"
 
-#define WIFI_SSID "ID"
-#define WIFI_PASSWORD "Password"
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
 
-#define API_KEY "Key"
-#define DATABASE_URL "URL"
-#define STORAGE_BUCKET_ID "location"
-#define USER_EMAIL ""
-#define USER_PASSWORD ""
+#define API_KEY "YOUR_API_KEY"
+#define DATABASE_URL "YOUR_DATABASE_URL"
+#define STORAGE_BUCKET_ID "esp32cam-aa7be.appspot.com"
+#define USER_EMAIL "YOUR_FIREBASE_AUTH_EMAIL"
+#define USER_PASSWORD "YOUR_FIREBASE_AUTH_PASSWORD"
 
 #define TRIG_PIN 13
 #define ECHO_PIN 15
